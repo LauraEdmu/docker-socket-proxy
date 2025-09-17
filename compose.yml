@@ -1,0 +1,13 @@
+services:
+  dsk-proxy:
+    image: tecnativa/docker-socket-proxy:edge
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1      # allow /containers/*
+      EVENTS: 1          # allow /events
+      PING: 1            # allow /_ping
+      VERSION: 1         # allow /version
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "0.0.0.0:2375:2375"
